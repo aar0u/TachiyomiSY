@@ -236,6 +236,10 @@ class ReaderPreferences(
 
     val holdUntilFinal: Preference<Boolean> = preferenceStore.getBoolean("webgpu_hold_until_final", false)
 
+    // SY -->
+    val einkDarkening: Preference<Boolean> = preferenceStore.getBoolean("sy_webgpu_eink_darkening", false)
+    // SY <--
+
     val cropInsteadOfZoom: Preference<Boolean> = preferenceStore.getBoolean("webgpu_crop_instead_of_zoom", false)
 
     val disableDoubleTapGestures: Preference<Boolean> =

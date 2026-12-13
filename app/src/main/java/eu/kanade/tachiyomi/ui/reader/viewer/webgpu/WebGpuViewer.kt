@@ -794,6 +794,11 @@ open class WebGpuViewer(
     }
 
     init {
+        // SY -->
+        settingsViewModel.preferences.einkDarkening.changes().collectChanges(scope) { _, enabled ->
+            viewerState.imageLut = if (enabled) einkDarkeningLut else null
+        }
+        // SY <--
         viewerState.apply {
             fetchPage = fetch@{ index ->
                 val current = currentPage ?: return@fetch null
