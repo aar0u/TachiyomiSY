@@ -111,8 +111,10 @@ import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
 import eu.kanade.tachiyomi.ui.reader.viewer.ViewerEasing
 import eu.kanade.tachiyomi.ui.reader.viewer.ViewerNavigation.Action
 import eu.kanade.tachiyomi.ui.reader.viewer.ViewerNavigation.NavigationRegion
+import eu.kanade.tachiyomi.ui.reader.viewer.einkPageDarkening
 import eu.kanade.tachiyomi.ui.reader.viewer.pager.PagerConfig
 import eu.kanade.tachiyomi.ui.reader.viewer.pager.PagerViewer
+import eu.kanade.tachiyomi.ui.reader.viewer.webgpu.WebGpuViewer
 import eu.kanade.tachiyomi.ui.reader.viewer.webtoon.WebtoonViewer
 import eu.kanade.tachiyomi.ui.webview.WebViewActivity
 import eu.kanade.tachiyomi.util.system.openInBrowser
@@ -659,6 +661,9 @@ class ReaderActivity : BaseActivity() {
     private fun ReaderViewer() {
         val viewer by viewerFlow.collectAsState()
         val general by settingsViewModel.general.collectAsState()
+        // SY -->
+        val einkDarkening by readerPreferences.einkDarkening.collectAsState()
+        // SY <--
         val insets = when {
             !general.fullscreen -> WindowInsets.systemBars
             !general.drawUnderCutout -> WindowInsets.displayCutout
@@ -674,7 +679,10 @@ class ReaderActivity : BaseActivity() {
                 viewer?.Content(
                     modifier = Modifier
                         .fillMaxSize()
-                        .windowInsetsPadding(insets),
+                        .windowInsetsPadding(insets)
+                        // SY -->
+                        .einkPageDarkening(einkDarkening && viewer !is WebGpuViewer),
+                        // SY <--
                 )
             }
         }

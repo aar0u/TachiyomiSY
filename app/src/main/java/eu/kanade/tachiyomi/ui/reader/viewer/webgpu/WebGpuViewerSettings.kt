@@ -66,7 +66,6 @@ import sh.calvin.reorderable.ReorderableColumn
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.i18n.MR
-import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.components.BaseSliderItem
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.HeadingItem
@@ -295,12 +294,6 @@ internal fun WebGpuViewerSettings(viewModel: ReaderSettingsViewModel) {
         )
     }
 
-    // SY -->
-    CheckboxItem(
-        label = stringResource(SYMR.strings.pref_eink_darkening),
-        pref = viewModel.preferences.einkDarkening,
-    )
-    // SY <--
     CheckboxItem(
         label = stringResource(MR.strings.pref_fast_rendering_only),
         pref = viewModel.preferences.fastRenderingOnly,
