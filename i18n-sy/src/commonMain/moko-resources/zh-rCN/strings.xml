@@ -15,8 +15,8 @@
     <string name="pref_ehentai_summary">E-Hentai、ExHentai 登录、画廊同步</string>
     <string name="pref_mangadex_summary">MangaDex 登录、收藏同步</string>
     <string name="pref_eink_darkening">加深（墨水屏）</string>
-    <string name="pref_eink_gamma">加深强度（Gamma）</string>
-    <string name="pref_eink_line_thickening">线条加粗</string>
+    <string name="pref_eink_gamma">加深强度</string>
+    <string name="pref_eink_line_thickening">线条加深</string>
     <!-- About -->
     <string name="changelog_version">版本 %1$s</string>
     <!-- EH Settings -->
