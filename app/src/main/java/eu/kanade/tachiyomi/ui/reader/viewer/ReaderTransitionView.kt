@@ -38,7 +38,7 @@ class ReaderTransitionView @JvmOverloads constructor(context: Context, attrs: At
     override fun Content() {
         val data = data ?: return
         LaunchedEffect(data.downloadState) { data.downloadState?.checkDisk() }
-        ReaderThemedContent(context) {
+        /* SY --> */ EinkViewportThemedContent /* SY <-- */ (context) {
             ReaderTransitionPage(
                 transition = data.transition,
                 downloadState = data.downloadState,

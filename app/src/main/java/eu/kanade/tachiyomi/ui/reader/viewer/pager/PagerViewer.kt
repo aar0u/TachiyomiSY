@@ -8,6 +8,7 @@ import android.widget.FrameLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidColorFilter
@@ -27,6 +28,7 @@ import eu.kanade.tachiyomi.ui.reader.viewer.LocalPageColorFilter
 import eu.kanade.tachiyomi.ui.reader.viewer.PagedSettings
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView.ZoomStartPosition
 import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
+import eu.kanade.tachiyomi.ui.reader.viewer.bindEinkPageDarkening
 import eu.kanade.tachiyomi.ui.reader.viewer.collectChanges
 import eu.kanade.tachiyomi.ui.reader.viewer.mouseWheelInput
 import eu.kanade.tachiyomi.ui.reader.viewer.position
@@ -213,8 +215,18 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             // The pager keeps every page it holds as a child.
             pager.children.filterIsInstance<PagerPageHolder>().forEach { it.pageColorFilter = pageFilter }
         }
+        // SY -->
+        val viewportScope = rememberCoroutineScope()
+        // SY <--
         AndroidView(
-            factory = { context -> DisallowInterceptBarrier(context).apply { addView(pager) } },
+            factory = { context ->
+                DisallowInterceptBarrier(context).apply {
+                    addView(pager)
+                    // SY -->
+                    bindEinkPageDarkening(graph.readerPreferences, viewportScope)
+                    // SY <--
+                }
+            },
             modifier = modifier.mouseWheelInput(this),
         )
     }

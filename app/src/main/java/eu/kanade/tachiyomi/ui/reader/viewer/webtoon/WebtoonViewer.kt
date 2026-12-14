@@ -6,6 +6,7 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidColorFilter
@@ -24,6 +25,7 @@ import eu.kanade.tachiyomi.ui.reader.viewer.LocalPageColorFilter
 import eu.kanade.tachiyomi.ui.reader.viewer.LongStripSettings
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
+import eu.kanade.tachiyomi.ui.reader.viewer.bindEinkPageDarkening
 import eu.kanade.tachiyomi.ui.reader.viewer.collectChanges
 import eu.kanade.tachiyomi.ui.reader.viewer.mouseWheelInput
 import kotlinx.coroutines.MainScope
@@ -214,8 +216,16 @@ class WebtoonViewer(
             pageColorFilter = pageFilter
             pageViews.forEach { it.pageColorFilter = pageFilter }
         }
+        // SY -->
+        val viewportScope = rememberCoroutineScope()
+        // SY <--
         AndroidView(
-            factory = { frame },
+            factory = {
+                // SY -->
+                frame.bindEinkPageDarkening(graph.readerPreferences, viewportScope)
+                // SY <--
+                frame
+            },
             modifier = modifier.mouseWheelInput(this),
         )
     }

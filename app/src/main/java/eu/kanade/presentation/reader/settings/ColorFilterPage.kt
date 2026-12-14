@@ -114,6 +114,9 @@ internal fun ColumnScope.ColorFilterPage(viewModel: ReaderSettingsViewModel) {
         }
     }
 
+    // SY -->
+    EinkDarkeningSettings(viewModel)
+    // SY <--
     CheckboxItem(
         label = stringResource(MR.strings.pref_grayscale),
         pref = viewModel.preferences.grayscale,

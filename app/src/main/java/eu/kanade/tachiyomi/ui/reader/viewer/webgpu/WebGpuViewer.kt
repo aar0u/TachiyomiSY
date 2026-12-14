@@ -794,6 +794,9 @@ open class WebGpuViewer(
     }
 
     init {
+        // SY -->
+        viewerState.bindEinkDarkening(settingsViewModel.preferences, scope)
+        // SY <--
         viewerState.apply {
             fetchPage = fetch@{ index ->
                 val current = currentPage ?: return@fetch null

@@ -58,7 +58,7 @@ class ReaderPageErrorView(context: Context) : AbstractComposeView(context) {
     @Composable
     override fun Content() {
         val data = data ?: return
-        ReaderThemedContent(context) {
+        /* SY --> */ EinkViewportThemedContent /* SY <-- */ (context) {
             ReaderPageError(
                 page = data.page,
                 error = data.error,
