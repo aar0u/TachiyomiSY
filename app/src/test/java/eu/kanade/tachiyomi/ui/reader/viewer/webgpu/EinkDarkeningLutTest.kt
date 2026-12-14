@@ -1,15 +1,17 @@
 package eu.kanade.tachiyomi.ui.reader.viewer.webgpu
 
 import eu.kanade.tachiyomi.ui.reader.setting.einkGammaFactor
+import eu.kanade.tachiyomi.ui.reader.viewer.einkToneScale
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /** SY-specific file */
 class EinkDarkeningLutTest {
 
     @Test
-    fun `gamma four applies to each channel and preserves black and white`() {
+    fun `tone curve preserves shadows and endpoints and scales color together`() {
         val lut = einkDarkeningLut(gamma = 4f)
         val last = lut.size - 1
 
@@ -20,16 +22,33 @@ class EinkDarkeningLutTest {
 
         assertArrayEquals(floatArrayOf(0f, 0f, 0f), sample(0, 0, 0))
         assertArrayEquals(floatArrayOf(1f, 1f, 1f), sample(last, last, last))
-        val mixed = sample(last / 2, last / 4, last)
-        assertEquals(0.0625f, mixed[0])
-        assertEquals(0.00390625f, mixed[1])
-        assertEquals(1f, mixed[2])
+        assertArrayEquals(floatArrayOf(0.25f, 0.125f, 0.375f), sample(8, 4, 12))
+
+        val mixed = sample(24, 16, 8)
+        assertTrue(mixed[0] in 0.63f..0.68f)
+        assertEquals(mixed[0] * 2f / 3f, mixed[1], 0.000001f)
+        assertEquals(mixed[0] / 3f, mixed[2], 0.000001f)
     }
 
     @Test
     fun `changing the saved gamma changes the midtone`() {
-        val lut = einkDarkeningLut(gamma = einkGammaFactor(tenths = 20))
-        assertEquals(0.25f, lut.data[3 * (lut.size / 2)])
+        val offset = 3 * 24
+        assertEquals(0.75f, einkDarkeningLut(gamma = 1f).data[offset])
+        assertTrue(einkDarkeningLut(gamma = 6f).data[offset] < einkDarkeningLut(gamma = 2f).data[offset])
+    }
+
+    @Test
+    fun `tone is monotonic and reversible for chrome`() {
+        for (gamma in 1..6) {
+            var previous = -1f
+            for (level in 0..255) {
+                val peak = level / 255f
+                val mapped = peak * einkToneScale(peak, gamma.toFloat())
+                assertTrue(mapped > previous)
+                assertEquals(peak, mapped * einkToneScale(mapped, gamma.toFloat(), inverse = true), 0.000001f)
+                previous = mapped
+            }
+        }
     }
 
     @Test
