@@ -1,5 +1,6 @@
 package eu.kanade.presentation.reader.settings
 
+import android.os.Build
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -14,6 +15,7 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences.Companion.ColorFi
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderSettingsViewModel
 import tachiyomi.core.common.preference.getAndSet
 import tachiyomi.i18n.MR
+import tachiyomi.i18n.sy.SYMR
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.SettingsChipRow
 import tachiyomi.presentation.core.components.SliderItem
@@ -114,6 +116,15 @@ internal fun ColumnScope.ColorFilterPage(viewModel: ReaderSettingsViewModel) {
         }
     }
 
+    // SY -->
+    val isWebGpu by viewModel.isWebGpu.collectAsState()
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || isWebGpu) {
+        CheckboxItem(
+            label = stringResource(SYMR.strings.pref_eink_darkening),
+            pref = viewModel.preferences.einkDarkening,
+        )
+    }
+    // SY <--
     CheckboxItem(
         label = stringResource(MR.strings.pref_grayscale),
         pref = viewModel.preferences.grayscale,
