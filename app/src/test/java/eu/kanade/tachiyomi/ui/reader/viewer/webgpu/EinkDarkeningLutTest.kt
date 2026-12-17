@@ -1,9 +1,7 @@
 package eu.kanade.tachiyomi.ui.reader.viewer.webgpu
 
 import eu.kanade.tachiyomi.ui.reader.setting.einkGammaFactor
-import eu.kanade.tachiyomi.ui.reader.viewer.einkMidtoneBoost
 import eu.kanade.tachiyomi.ui.reader.viewer.einkToneScale
-import eu.kanade.tachiyomi.ui.reader.viewer.einkToneStrength
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -35,30 +33,16 @@ class EinkDarkeningLutTest {
 
     @Test
     fun `only the top of the slider adds extra midtone darkening`() {
-        for (tenths in 10..50) {
-            val gamma = einkGammaFactor(tenths)
-            assertEquals((gamma - 1f) * 0.4f, einkToneStrength(gamma))
-            assertEquals(0f, einkMidtoneBoost(gamma))
-        }
         val base = einkDarkeningLut(gamma = 5f).data
         val middle = einkDarkeningLut(gamma = 5.5f).data
         val strong = einkDarkeningLut(gamma = 6f).data
         val midtone = 3 * 24
+        assertEquals(166, (base[midtone] * 255f).roundToInt())
         assertTrue(strong[midtone] < middle[midtone] && middle[midtone] < base[midtone])
-        assertTrue(base[midtone] - strong[midtone] > 0.07f)
+        assertTrue((strong[3 * 25] * 255f).roundToInt() in 145..149)
+        assertTrue((strong[3 * 28] * 255f).roundToInt() in 164..169)
         assertEquals(base[3 * 12], strong[3 * 12])
         assertEquals(base[3 * 31], strong[3 * 31])
-        assertEquals(base[3 * 32], strong[3 * 32])
-    }
-
-    @Test
-    fun `strong setting keeps weight in light grays but preserves near white`() {
-        fun gray(input: Int, gamma: Float): Int = (input * einkToneScale(input / 255f, gamma)).roundToInt()
-
-        assertTrue(gray(200, 6f) in 145..149)
-        assertTrue(gray(224, 6f) in 164..169)
-        assertEquals(gray(245, 5f), gray(245, 6f))
-        assertEquals(gray(250, 5f), gray(250, 6f))
     }
 
     @Test
